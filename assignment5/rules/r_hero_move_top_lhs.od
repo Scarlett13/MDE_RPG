@@ -1,0 +1,17 @@
+hero:RAM_Hero {
+    RAM_lives = `get_value(this) > 0`;
+}
+heroState:RAM_CreatureState {
+    RAM_moved = 'get_value(this) == False';
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+currentTile:RAM_Tile
+heroIsOnTile:RAM_creatureAtTile (hero -> currentTile)
+topTile:RAM_Tile {
+    condition = ```
+        type = get_type_name(this)
+        tile_is_obstacle = (type == "Obstacle")
+        not tile_is_obstacle
+    ```;
+}
+tileToTheTop:RAM_atTop (topTile -> currentTile)

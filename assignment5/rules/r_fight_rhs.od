@@ -1,0 +1,34 @@
+hero:RAM_Hero {
+    RAM_lives = `get_value(this)`;
+}
+monster:RAM_Monster {
+    RAM_lives = `get_value(this)`;
+}
+heroState:RAM_CreatureState {
+    RAM_damaged = `False`;
+}
+monsterState:RAM_CreatureState {
+    RAM_damaged = `False`;
+}
+heroHasState:RAM_hasCreatureState (hero -> heroState)
+monsterHasState:RAM_hasCreatureState (monster -> monsterState)
+contestedTile:RAM_Tile
+heroAtTile:RAM_creatureAtTile (hero -> contestedTile)
+monsterAtTile:RAM_creatureAtTile (monster -> contestedTile)
+
+:GlobalCondition {
+    condition = ```
+        hero = matched("hero")
+        monster = matched("monster")
+        heroState = matched("heroState")
+        monsterState = matched("monsterState")
+        hero_lives = get_slot_value(hero, "lives")
+        monster_lives = get_slot_value(monster, "lives")
+        hero_damage = hero_lives <= monster_lives
+        monster_damage = monster_lives <= hero_lives
+        set_slot_value(hero,"lives", hero_lives - hero_damage)
+        set_slot_value(monster,"lives", monster_lives - monster_damage)
+        set_slot_value(heroState,"damaged", hero_damage)
+        set_slot_value(monsterState,"damaged", monster_damage)
+    ```;
+}

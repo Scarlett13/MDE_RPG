@@ -1,0 +1,17 @@
+hero:RAM_Hero {
+    RAM_lives = `get_value(this) > 0`;
+}
+monster:RAM_Monster {
+    RAM_lives = `get_value(this) > 0`;
+}
+heroState:RAM_CreatureState {
+    RAM_damaged = `get_value(this) == False`;
+}
+monsterState:RAM_CreatureState {
+    RAM_damaged = `get_value(this) == False`;
+}
+heroHasState:RAM_hasCreatureState (hero -> heroState)
+monsterHasState:RAM_hasCreatureState (monster -> monsterState)
+contestedTile:RAM_Tile
+heroAtTile:RAM_creatureAtTile (hero -> contestedTile)
+monsterAtTile:RAM_creatureAtTile (monster -> contestedTile)

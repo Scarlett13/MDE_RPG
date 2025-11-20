@@ -1,0 +1,8 @@
+hero:RAM_Hero
+door:RAM_Door
+otherDoor:RAM_Door
+key:RAM_Key
+heroMoved:RAM_creatureAtTile (hero -> otherDoor)
+heroHasKey:RAM_heroHasItem (hero -> key)
+rightKey:RAM_hasKey (door -> key)
+connectedDoor:RAM_connectedTo (door -> otherDoor)

@@ -1,0 +1,13 @@
+hero:RAM_Hero {
+    RAM_lives = `get_value(this)`;
+}
+heroState:RAM_CreatureState {
+    RAM_moved = `True`;
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+currentTile:RAM_Tile
+bottomTile:RAM_Tile
+tileToTheBottom:RAM_atBottom (bottomTile -> currentTile)
+heroMovesToTile:RAM_creatureAtTile (hero -> bottomTile)
+
+

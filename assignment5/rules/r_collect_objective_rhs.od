@@ -1,0 +1,28 @@
+hero:RAM_Hero
+heroState:RAM_CreatureState {
+    RAM_moved = `True`;
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+currentTile:RAM_Tile
+objective:RAM_Objective {
+    RAM_points = `get_value(this)`;
+}
+heroOnTile:RAM_creatureAtTile (hero -> currentTile)
+heroCollects:RAM_heroHasItem (hero -> objective)
+worldState:RAM_WorldState {
+    RAM_collected = `get_value(this)`;
+}
+
+:GlobalCondition {
+    condition = ```
+        hero = get(get_all_instances("Hero")[0][0])
+        items = get_outgoing(hero, "heroHasItem")
+        points = 0
+        for item in items:
+            item = get_target(item)
+            if is_instance(item, "Objective"):
+                points = points + get_slot_value(item, "points")
+        ws = get(get_all_instances("WorldState")[0][0])
+        set_slot_value(ws, "collected", points)
+    ```;
+}

@@ -1,0 +1,3 @@
+theHero:RAM_Hero {
+  RAM_lives = `get_value(this) + 1`;
+}

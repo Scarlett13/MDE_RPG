@@ -1,0 +1,14 @@
+hero:RAM_Hero
+heroState:RAM_CreatureState {
+    RAM_moved = 'get_value(this) == True';
+}
+worldState:RAM_WorldState {
+    RAM_collected = `get_value(this) >= 0`;
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+currentTile:RAM_Tile
+objective:RAM_Objective {
+    RAM_points = `get_value(this) >= 0`;
+}
+heroOnTile:RAM_creatureAtTile (hero -> currentTile)
+objectiveOnTile:RAM_itemAtTile (objective -> currentTile)

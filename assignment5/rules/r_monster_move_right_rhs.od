@@ -1,0 +1,11 @@
+monster:RAM_Monster {
+    RAM_lives = `get_value(this)`;
+}
+monsterState:RAM_CreatureState {
+    RAM_moved = `True`;
+}
+stateFromMonster:RAM_hasCreatureState (monster -> monsterState)
+currentTile:RAM_Tile
+rightTile:RAM_Tile
+tileToTheRight:RAM_atRight (rightTile -> currentTile)
+monsterMovesToTile:RAM_creatureAtTile (monster -> rightTile)

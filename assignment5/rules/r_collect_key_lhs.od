@@ -1,0 +1,9 @@
+hero:RAM_Hero
+heroState:RAM_CreatureState {
+    RAM_moved = `get_value(this) == True`;
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+currentTile:RAM_Tile
+key:RAM_Key
+heroOnTile:RAM_creatureAtTile (hero -> currentTile)
+keyOnTile:RAM_itemAtTile (key -> currentTile)

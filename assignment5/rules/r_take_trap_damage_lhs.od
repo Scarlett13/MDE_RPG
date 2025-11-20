@@ -1,0 +1,10 @@
+hero:RAM_Hero {
+    RAM_lives = `get_value(this) >= 0`;
+}
+heroState:RAM_CreatureState {
+    RAM_moved = `get_value(this) == True`;
+    RAM_damaged = `get_value(this) == False`;
+}
+stateFromHero:RAM_hasCreatureState (hero -> heroState)
+trap:RAM_Trap
+heroAtTrap:RAM_creatureAtTile (hero -> trap)

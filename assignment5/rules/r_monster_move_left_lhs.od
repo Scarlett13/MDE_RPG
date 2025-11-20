@@ -1,0 +1,17 @@
+monster:RAM_Monster {
+    RAM_lives = `get_value(this) > 0`;
+}
+monsterState:RAM_CreatureState {
+    RAM_moved = 'get_value(this) == False';
+}
+stateFromMonster:RAM_hasCreatureState (monster -> monsterState)
+currentTile:RAM_Tile
+monsterIsOnTile:RAM_creatureAtTile (monster -> currentTile)
+leftTile:RAM_Tile {
+    condition = ```
+        type = get_type_name(this)
+        tile_is_obstacle = (type == "Obstacle")
+        not tile_is_obstacle
+    ```;
+}
+tileToTheLeft:RAM_atLeft (leftTile -> currentTile)

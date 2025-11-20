@@ -1,0 +1,10 @@
+hero:RAM_Hero
+monster:RAM_Monster
+heroTile:RAM_Tile
+monsterTile:RAM_Tile
+level1:RAM_Level
+level2:RAM_Level
+heroAtTile:RAM_creatureAtTile (hero -> heroTile)
+monsterAtTile:RAM_creatureAtTile (monster -> monsterTile)
+levelHasHeroTile:RAM_hasTile (level1 -> heroTile)
+levelHasMonsterTile:RAM_hasTile (level2 -> monsterTile)
